@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Kanban</h1>
+      <span id="clock" class="clock"></span>
+    </div>
+    <div class="topbar-right">
+      <button id="add-column-btn" class="btn btn-ghost">+ Column</button>
+      <button id="add-card-btn" class="btn btn-primary">+ New Card</button>
+    </div>
+  </header>
+
+  <main class="board" id="board" aria-label="Kanban board"></main>
+
+  <!-- Card editor modal -->
+  <div class="modal-backdrop hidden" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Edit Card</h2>
+      <label class="field">
+        <span>Title</span>
+        <input type="text" id="card-title" placeholder="Card title" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Description</span>
+        <textarea id="card-desc" rows="3" placeholder="Details (optional)"></textarea>
+      </label>
+      <label class="field" id="label-field">
+        <span>Label</span>
+        <select id="card-label">
+          <option value="">None</option>
+          <option value="urgent">Urgent</option>
+          <option value="important">Important</option>
+          <option value="normal">Normal</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="delete-card" class="btn btn-danger btn-small">Delete</button>
+        <div class="spacer"></div>
+        <button id="cancel-card" class="btn btn-ghost">Cancel</button>
+        <button id="save-card" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
