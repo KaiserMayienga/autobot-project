@@ -18,6 +18,11 @@
     </div>
   </header>
 
+  <div class="filter-bar" id="filter-bar">
+    <input type="text" id="search" class="search-input" placeholder="Search tasks..." aria-label="Search tasks" />
+    <button id="clear-search" class="btn btn-ghost" hidden>Clear</button>
+  </div>
+
   <main class="board" id="board" aria-label="Kanban board"></main>
 
   <!-- Card editor modal -->
@@ -41,6 +46,18 @@
           <option value="normal">Normal</option>
           <option value="low">Low</option>
         </select>
+      </label>
+      <label class="field">
+        <span>Priority</span>
+        <select id="card-priority">
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Due date</span>
+        <input type="date" id="card-due" />
       </label>
       <div class="modal-actions">
         <button id="delete-card" class="btn btn-danger btn-small">Delete</button>
